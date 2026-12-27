@@ -943,6 +943,152 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
+    /* Pricing Section */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px 26px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-glow);
+      background: var(--surface-strong);
+    }
+
+    .price-card.featured {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.2), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.16), transparent 50%),
+        rgba(14, 21, 38, 0.96);
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 24px 64px rgba(16, 185, 129, 0.18);
+    }
+
+    .price-card.annual {
+      border-color: rgba(168, 85, 247, 0.4);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+      color: #fff;
+      background: linear-gradient(135deg, #059669, #06b6d4);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+
+    .price-badge.purple {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
+    }
+
+    .price-tier {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .price-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 22px;
+      direction: ltr;
+      justify-content: flex-start;
+    }
+
+    body:not(.ltr) .price-amount {
+      justify-content: flex-end;
+    }
+
+    .price-num {
+      font-size: 2.85rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .price-cycle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .price-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 26px;
+      flex: 1;
+      font-size: 0.92rem;
+      color: #dbe4f0;
+    }
+
+    .price-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .price-list svg {
+      flex-shrink: 0;
+      margin-top: 4px;
+      color: var(--emerald);
+    }
+
+    .price-card .btn {
+      width: 100%;
+    }
+
+    .pricing-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 18px;
+    }
+
+    .pricing-note a {
+      color: var(--aqua);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 1024px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+    }
+
     /* Final CTA Banner */
     .cta-banner {
       position: relative;
@@ -1072,12 +1218,13 @@
         <a href="#features" data-i18n="nav_features">المميزات</a>
         <a href="#compare" data-i18n="nav_compare">قبل وبعد</a>
         <a href="#effects" data-i18n="nav_effects">جرّب التخصيص</a>
-        <a href="https://sqpbj1.s.gy/support" target="_blank" rel="noopener" data-i18n="nav_support">الدعم الفني</a>
+        <a href="#pricing" data-i18n="nav_pricing">الأسعار</a>
+        <a href="https://sqpbj1.s.gy/shortsmakersupport" target="_blank" rel="noopener" data-i18n="nav_support">الدعم الفني</a>
       </nav>
 
       <div class="nav-actions">
         <button id="langToggle" class="lang-btn" type="button">EN</button>
-        <a class="btn btn-primary btn-sm" href="https://sqpbj1.s.gy/download" target="_blank" rel="noopener" data-i18n="nav_download">تحميل البرنامج</a>
+        <a class="btn btn-primary btn-sm" href="https://sqpbj1.s.gy/shortsmakerdownload" target="_blank" rel="noopener" data-i18n="nav_download">تحميل البرنامج</a>
       </div>
     </div>
   </header>
@@ -1100,7 +1247,7 @@
           </p>
 
           <div class="hero-cta">
-            <a class="btn btn-primary" href="https://sqpbj1.s.gy/download" target="_blank" rel="noopener">
+            <a class="btn btn-primary" href="https://sqpbj1.s.gy/shortsmakerdownload" target="_blank" rel="noopener">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
               <span data-i18n="cta_download">تحميل أحدث إصدار</span>
             </a>
@@ -1345,7 +1492,7 @@
             <div class="icon-box">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             </div>
-            <h3 data-i18n="f6_t">تحميل يوتيوب حتى 4K + 6 فلاتر</h3>
+            <h3 data-i18n="f6_t">تحميل يوتيوب حتى 4K</h3>
             <p data-i18n="f6_d">نزّل من يوتيوب حتى 4K أو استخدم فيديوهاتك المحلية، مع 6 فلاتر بصرية تشمل Sepia وحفظ تلقائي للإعدادات.</p>
           </article>
 
@@ -1491,6 +1638,113 @@
       </div>
     </section>
 
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="price_kicker">خطط بسيطة وواضحة</span>
+          <h2 data-i18n="price_title">اختر الخطة المناسبة لك — بدون رصيد دقائق</h2>
+          <p data-i18n="price_desc">اعمل على جهازك بعدد فيديوهات غير محدود وبمفتاح Gemini API الخاص بك، مع ضمان استرجاع 7 أيام.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Weekly -->
+          <div class="price-card reveal">
+            <h3 class="price-tier" data-i18n="plan_w_title">الأسبوعي</h3>
+            <p class="price-sub" data-i18n="plan_w_sub">مثالي لمشروع سريع أو تجربة كاملة</p>
+            <div class="price-amount">
+              <span class="price-num">$5</span>
+              <span class="price-cycle" data-i18n="plan_w_cycle">/ أسبوع</span>
+            </div>
+            <ul class="price-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_unlimited">عدد فيديوهات و Shorts غير محدود</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_gpu">تتبع وجه + خلفية ضبابية + تسريع GPU</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_queue">قائمة انتظار + يوتيوب 4K</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_updates">جميع التحديثات طوال فترة الاشتراك</span>
+              </li>
+            </ul>
+            <a class="btn btn-secondary" href="https://checkout.freemius.com/app/50292/plan/89096/?billing_cycle=weekly" target="_blank" rel="noopener" data-i18n="plan_w_btn">اشترك أسبوعياً</a>
+          </div>
+
+          <!-- Monthly -->
+          <div class="price-card annual reveal">
+            <h3 class="price-tier" data-i18n="plan_m_title">الشهري</h3>
+            <p class="price-sub" data-i18n="plan_m_sub">مرونة كاملة لصنّاع المحتوى</p>
+            <div class="price-amount">
+              <span class="price-num">$16</span>
+              <span class="price-cycle" data-i18n="plan_m_cycle">/ شهر</span>
+            </div>
+            <ul class="price-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_unlimited">عدد فيديوهات و Shorts غير محدود</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_gpu">تتبع وجه + خلفية ضبابية + تسريع GPU</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_queue">قائمة انتظار + يوتيوب 4K</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_updates">جميع التحديثات طوال فترة الاشتراك</span>
+              </li>
+            </ul>
+            <a class="btn btn-primary" href="https://checkout.freemius.com/app/50292/plan/89096/?billing_cycle=monthly" target="_blank" rel="noopener" data-i18n="plan_m_btn">اشترك شهرياً</a>
+          </div>
+
+          <!-- Annual -->
+          <div class="price-card featured reveal">
+            <span class="price-badge" data-i18n="plan_a_badge">وفّر 48%</span>
+            <h3 class="price-tier" data-i18n="plan_a_title">السنوي</h3>
+            <p class="price-sub" data-i18n="plan_a_sub">الأفضل قيمة (حوالي $8.25 / شهر)</p>
+            <div class="price-amount">
+              <span class="price-num">$99</span>
+              <span class="price-cycle" data-i18n="plan_a_cycle">/ سنة</span>
+            </div>
+            <ul class="price-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_unlimited">عدد فيديوهات و Shorts غير محدود</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_gpu">تتبع وجه + خلفية ضبابية + تسريع GPU</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_queue">قائمة انتظار + يوتيوب 4K</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="pf_updates_priority">جميع التحديثات ودعم فني بأولوية</span>
+              </li>
+            </ul>
+            <a class="btn btn-buy" href="https://checkout.freemius.com/app/50292/plan/89096/?billing_cycle=annual" target="_blank" rel="noopener" data-i18n="plan_a_btn">اشترك سنوياً</a>
+          </div>
+        </div>
+
+        <div class="pricing-note reveal">
+          <span data-i18n="price_note_1">✔ يعمل محلياً على جهازك بمفتاح Gemini API الخاص بك (متاح مجاناً)</span>
+          <span>•</span>
+          <a href="https://checkout.freemius.com/app/50292/plan/89096/?trial=free" target="_blank" rel="noopener" data-i18n="price_note_trial">جرّب النسخة المجانية أولاً</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Final CTA -->
     <section>
       <div class="container">
@@ -1501,7 +1755,7 @@
           <h2 data-i18n="final_title">جاهز لمضاعفة محتواك القصير؟</h2>
           <p data-i18n="final_desc">حمّل OctuCuts الآن وابدأ بتحويل فيديوهاتك الطويلة إلى مقاطع Shorts عالية الجودة خلال دقائق.</p>
           <div class="cta-actions">
-            <a class="btn btn-primary" href="https://sqpbj1.s.gy/download" target="_blank" rel="noopener">
+            <a class="btn btn-primary" href="https://sqpbj1.s.gy/shortsmakerdownload" target="_blank" rel="noopener">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
               <span data-i18n="cta_download">تحميل أحدث إصدار</span>
             </a>
@@ -1513,11 +1767,11 @@
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
               <span data-i18n="cta_trial">ابدأ التجربة المجانية</span>
             </a>
-            <a class="btn btn-secondary" href="https://sqpbj1.s.gy/tutorial" target="_blank" rel="noopener">
+            <a class="btn btn-secondary" href="https://sqpbj1.s.gy/shortsmakertutorial" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
               <span data-i18n="cta_tutorial">شاهد فيديو الشرح</span>
             </a>
-            <a class="btn btn-secondary" href="https://sqpbj1.s.gy/support" target="_blank" rel="noopener">
+            <a class="btn btn-secondary" href="https://sqpbj1.s.gy/shortsmakersupport" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v2"/><path d="M5 13h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3v-4Z"/><path d="M19 13h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-4Z"/></svg>
               <span data-i18n="cta_support">الدعم الفني</span>
             </a>
@@ -1534,7 +1788,7 @@
         <span><strong style="color: var(--text);">OctuCuts</strong> — Developed by Mahmoud Assem</span>
       </div>
       <div class="footer-links">
-        <a class="btn btn-secondary btn-sm" href="https://sqpbj1.s.gy/support" target="_blank" rel="noopener">
+        <a class="btn btn-secondary btn-sm" href="https://sqpbj1.s.gy/shortsmakersupport" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v2"/><path d="M5 13h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3v-4Z"/><path d="M19 13h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-4Z"/></svg>
           <span data-i18n="cta_support">الدعم الفني</span>
         </a>
@@ -1693,6 +1947,7 @@
         nav_features: "Features",
         nav_compare: "Before & After",
         nav_effects: "Customize",
+        nav_pricing: "Pricing",
         nav_support: "Support",
         nav_download: "Download",
         hero_badge: "Smart Editing Octopus — 8 Arms Working for You",
@@ -1737,7 +1992,7 @@
         f4_d: "Add background sound with volume & auto-repeat controls, static images/logos, custom text overlays, and an optional outro.",
         f5_t: "High-Accuracy Offline Transcription",
         f5_d: "Converts speech to text locally with multiple speed and quality options tailored to your PC.",
-        f6_t: "4K YouTube Download & 6 Filters",
+        f6_t: "4K YouTube Download",
         f6_d: "Download up to 4K from YouTube or use local videos, with 6 cinematic effects including Sepia and automatic settings saving.",
         f7_t: "Smart Multi-Video Queue",
         f7_d: "Queue YouTube links and local videos together with automatic YouTube title fetching and one-click link copying.",
@@ -1759,6 +2014,29 @@
         cap_box_btn: "Caption Box: ON",
         kinds_label: "Supported AI clip categories:",
         fx_caption: "Ready-to-post vertical Short ✨",
+        price_kicker: "Simple, Transparent Pricing",
+        price_title: "Choose your plan — zero rendering credits",
+        price_desc: "Process unlimited videos locally on your PC using your own Gemini API key, backed by a 7-day refund guarantee.",
+        plan_w_title: "Weekly",
+        plan_w_sub: "Perfect for a quick project or full test",
+        plan_w_cycle: "/ week",
+        plan_w_btn: "Choose Weekly",
+        plan_m_title: "Monthly",
+        plan_m_sub: "Full flexibility for active creators",
+        plan_m_cycle: "/ month",
+        plan_m_btn: "Choose Monthly",
+        plan_a_badge: "Save 48%",
+        plan_a_title: "Annual",
+        plan_a_sub: "Best value (~$8.25 / month)",
+        plan_a_cycle: "/ year",
+        plan_a_btn: "Choose Annual",
+        pf_unlimited: "Unlimited videos & vertical Shorts",
+        pf_gpu: "Smart face tracking + blurred fit + GPU export",
+        pf_queue: "Batch queue + 4K YouTube + 6 filters",
+        pf_updates: "All updates during your subscription",
+        pf_updates_priority: "All updates + priority support",
+        price_note_1: "✔ Runs locally using your own Gemini API key (free tier available)",
+        price_note_trial: "Try the free trial first",
         final_title: "Ready to scale your short-form content?",
         final_desc: "Download OctuCuts today and turn long-form videos into polished vertical Shorts in minutes.",
       },
