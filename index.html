@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OctuCuts — أخطبوط المونتاج الذكي لصناعة الـ Shorts</title>
   <meta name="description" content="OctuCuts أداة ذكية تحوّل فيديوهاتك الطويلة إلى مقاطع Shorts عمودية 9:16 دفعة واحدة: قائمة انتظار، تتبع وجه مع خلفية ضبابية، تفريغ صوتي محلي، فلاتر سينمائية، وتسريع GPU." />
-  <link rel="icon" type="image/x-icon" href="OctuCuts.png" />
+  <link rel="icon" type="image/png" href="OctuCuts.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1192,6 +1192,16 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+  
+    .pricing-grid { padding-top: 14px; }
+    .price-card .btn { margin-top: auto; }
+    @media (min-width: 1025px) {
+      .price-card.featured { transform: scale(1.04); }
+      .price-card.featured.visible:hover { transform: scale(1.04) translateY(-6px); }
+      .price-card.featured.reveal:not(.visible) { transform: translateY(24px); }
+    }
+    @media (max-width: 1024px) { .pricing-grid { gap: 30px; } .price-card.featured { order: -1; } }
+    @media (max-width: 420px) { .brand .version-pill { display: none; } .nav-actions .btn { display: none; } }
   </style>
 </head>
 <body id="top">
@@ -1619,13 +1629,13 @@
               <div class="short-speaker" aria-hidden="true">
                 <svg viewBox="0 0 160 180" xmlns="http://www.w3.org/2000/svg">
                   <defs>
-                    <linearGradient id="personGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <linearGradient id="personGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.9"/>
                       <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.55"/>
                     </linearGradient>
                   </defs>
-                  <circle cx="80" cy="48" r="29" fill="url(#personGrad1)"/>
-                  <path d="M22 152 C22 114, 48 92, 80 92 C112 92, 138 114, 138 152 C138 160, 132 164, 124 164 L36 164 C28 164, 22 160, 22 152 Z" fill="url(#personGrad1)"/>
+                  <circle cx="80" cy="48" r="29" fill="url(#personGrad2)"/>
+                  <path d="M22 152 C22 114, 48 92, 80 92 C112 92, 138 114, 138 152 C138 160, 132 164, 124 164 L36 164 C28 164, 22 160, 22 152 Z" fill="url(#personGrad2)"/>
                 </svg>
               </div>
               <div class="face-box"></div>
@@ -1648,18 +1658,18 @@
         </div>
 
         <div class="pricing-grid">
-          <!-- Weekly -->
+          <!-- Free Trial -->
           <div class="price-card reveal">
-            <h3 class="price-tier" data-i18n="plan_w_title">الأسبوعي</h3>
-            <p class="price-sub" data-i18n="plan_w_sub">مثالي لمشروع سريع أو تجربة كاملة</p>
+            <h3 class="price-tier" data-i18n="plan_w_title">تجربة مجانية</h3>
+            <p class="price-sub" data-i18n="plan_w_sub">جرّب البرنامج قبل ما تدفع</p>
             <div class="price-amount">
-              <span class="price-num">$5</span>
-              <span class="price-cycle" data-i18n="plan_w_cycle">/ أسبوع</span>
+              <span class="price-num">$0</span>
+              <span class="price-cycle" data-i18n="plan_w_cycle">/ 3 أيام</span>
             </div>
             <ul class="price-list">
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="pf_unlimited">عدد فيديوهات و Shorts غير محدود</span>
+                <span data-i18n="pf_trial_all">كل المميزات لمدة 3 أيام</span>
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1667,14 +1677,14 @@
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="pf_queue">قائمة انتظار + يوتيوب 4K</span>
+                <span data-i18n="pf_queue">قائمة انتظار + يوتيوب 4K + 6 فلاتر</span>
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="pf_updates">جميع التحديثات طوال فترة الاشتراك</span>
+                <span data-i18n="pf_trial_cancel">إلغاء في أي وقت قبل نهاية التجربة</span>
               </li>
             </ul>
-            <a class="btn btn-secondary" href="https://checkout.freemius.com/app/50292/plan/89096/?billing_cycle=weekly" target="_blank" rel="noopener" data-i18n="plan_w_btn">اشترك أسبوعياً</a>
+            <a class="btn btn-secondary" href="https://checkout.freemius.com/app/50292/plan/89096/?trial=free" target="_blank" rel="noopener" data-i18n="plan_w_btn">ابدأ التجربة المجانية</a>
           </div>
 
           <!-- Monthly -->
@@ -1682,7 +1692,7 @@
             <h3 class="price-tier" data-i18n="plan_m_title">الشهري</h3>
             <p class="price-sub" data-i18n="plan_m_sub">مرونة كاملة لصنّاع المحتوى</p>
             <div class="price-amount">
-              <span class="price-num">$16</span>
+              <span class="price-num">$9</span>
               <span class="price-cycle" data-i18n="plan_m_cycle">/ شهر</span>
             </div>
             <ul class="price-list">
@@ -1696,7 +1706,7 @@
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="pf_queue">قائمة انتظار + يوتيوب 4K</span>
+                <span data-i18n="pf_queue">قائمة انتظار + يوتيوب 4K + 6 فلاتر</span>
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1708,11 +1718,11 @@
 
           <!-- Annual -->
           <div class="price-card featured reveal">
-            <span class="price-badge" data-i18n="plan_a_badge">وفّر 48%</span>
+            <span class="price-badge" data-i18n="plan_a_badge">وفّر 18%</span>
             <h3 class="price-tier" data-i18n="plan_a_title">السنوي</h3>
-            <p class="price-sub" data-i18n="plan_a_sub">الأفضل قيمة (حوالي $8.25 / شهر)</p>
+            <p class="price-sub" data-i18n="plan_a_sub">الأفضل قيمة (حوالي $7.42 / شهر)</p>
             <div class="price-amount">
-              <span class="price-num">$99</span>
+              <span class="price-num">$89</span>
               <span class="price-cycle" data-i18n="plan_a_cycle">/ سنة</span>
             </div>
             <ul class="price-list">
@@ -1726,7 +1736,7 @@
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="pf_queue">قائمة انتظار + يوتيوب 4K</span>
+                <span data-i18n="pf_queue">قائمة انتظار + يوتيوب 4K + 6 فلاتر</span>
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
@@ -2014,20 +2024,22 @@
         cap_box_btn: "Caption Box: ON",
         kinds_label: "Supported AI clip categories:",
         fx_caption: "Ready-to-post vertical Short ✨",
+        pf_trial_all: "All features for 3 days",
+        pf_trial_cancel: "Cancel anytime before the trial ends",
         price_kicker: "Simple, Transparent Pricing",
         price_title: "Choose your plan — zero rendering credits",
         price_desc: "Process unlimited videos locally on your PC using your own Gemini API key, backed by a 7-day refund guarantee.",
-        plan_w_title: "Weekly",
-        plan_w_sub: "Perfect for a quick project or full test",
-        plan_w_cycle: "/ week",
-        plan_w_btn: "Choose Weekly",
+        plan_w_title: "Free Trial",
+        plan_w_sub: "Try it before you pay",
+        plan_w_cycle: "/ 3 days",
+        plan_w_btn: "Start Free Trial",
         plan_m_title: "Monthly",
         plan_m_sub: "Full flexibility for active creators",
         plan_m_cycle: "/ month",
         plan_m_btn: "Choose Monthly",
-        plan_a_badge: "Save 48%",
+        plan_a_badge: "Save 18%",
         plan_a_title: "Annual",
-        plan_a_sub: "Best value (~$8.25 / month)",
+        plan_a_sub: "Best value (~$7.42 / month)",
         plan_a_cycle: "/ year",
         plan_a_btn: "Choose Annual",
         pf_unlimited: "Unlimited videos & vertical Shorts",
